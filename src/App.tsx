@@ -76,15 +76,16 @@ export default function App() {
             One family, two games
           </h2>
           <p className="mt-1 text-sm leading-relaxed text-teal-900/85 dark:text-teal-100/85">
-            Sudoku and Killer Sudoku are companion games from StarterDev — same calm feel, same
-            care for a fair puzzle, different twists on the 9×9 grid.
+            Two takes on the 9×9 grid, one calm design language. Sudoku and Killer Sudoku are
+            companion games by StarterDev — pick the classic rules here, or step up to cages,
+            sums, and no givens next door.
           </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl bg-teal-600/10 p-4 ring-1 ring-teal-600/30 dark:bg-teal-400/10 dark:ring-teal-300/30">
               <p className="font-bold text-teal-800 dark:text-teal-200">Sudoku</p>
               <p className="mt-1 text-sm text-teal-900/85 dark:text-teal-100/85">
-                The classic. Every puzzle is generated fresh with exactly one solution, and a seed
-                link shares the exact grid with a friend.
+                The classic, sharpened: fresh unique-solution puzzles, three-strike pressure,
+                smart notes, and a seed link that shares your exact grid.
               </p>
               <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-teal-700 dark:text-teal-300">
                 You are here
@@ -98,8 +99,8 @@ export default function App() {
             >
               <p className="font-bold text-teal-800 dark:text-teal-200">Killer Sudoku ↗</p>
               <p className="mt-1 text-sm text-teal-900/85 dark:text-teal-100/85">
-                The caged cousin: no givens, just dashed cages whose digits must sum to the clue in
-                the corner.
+                The caged cousin: no givens at all — just dashed cages, target sums, and pure
+                logic, with accounts and cloud-synced stats.
               </p>
               <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-teal-700 dark:text-teal-300">
                 Play the companion

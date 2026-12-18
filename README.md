@@ -1,7 +1,6 @@
 # Sudoku
 
 ![Version](https://img.shields.io/badge/version-v1.0.0-0f766e)
-[![CI](https://github.com/femisowems/sudoku-game/actions/workflows/ci.yml/badge.svg)](https://github.com/femisowems/sudoku-game/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-0f766e)
 ![React](https://img.shields.io/badge/React-19-0f766e)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-0f766e)
@@ -13,10 +12,11 @@ solution**, shareable seed links, notes, hints, undo/redo, and local stats.
 No accounts, no ads, nothing leaves your device — and it installs as a PWA and
 works offline.
 
-It is the companion game to
-[**Killer Sudoku**](https://github.com/femisowems/killer-sudoku-project) —
-one family, two games, built by **StarterDev**. Sudoku wears the family's calm
-teal; Killer Sudoku is the caged cousin.
+**One family, two games.** Sudoku is the classic half of a companion pair by
+**StarterDev**; its sibling,
+[**Killer Sudoku**](https://github.com/femisowems/killer-sudoku-project), trades
+givens for dashed cages and target sums. Same calm design language, same care
+for a fair puzzle — Sudoku wears the teal, Killer keeps the cages.
 
 
 ## Features
