@@ -1,16 +1,112 @@
-# React + Vite
+# Sudoku
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![Version](https://img.shields.io/badge/version-v1.0.0-0f766e)
+[![CI](https://github.com/femisowems/sudoku-game/actions/workflows/ci.yml/badge.svg)](https://github.com/femisowems/sudoku-game/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/license-MIT-0f766e)
+![React](https://img.shields.io/badge/React-19-0f766e)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-0f766e)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-0f766e)
 
-Currently, two official plugins are available:
+**Sudoku** is a calm, classic Sudoku game for the browser: fresh puzzles in four
+difficulties, every one generated on the spot with a **guaranteed unique
+solution**, shareable seed links, notes, hints, undo/redo, and local stats.
+No accounts, no ads, nothing leaves your device — and it installs as a PWA and
+works offline.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+It is the companion game to
+[**Killer Sudoku**](https://github.com/femisowems/killer-sudoku-project) —
+one family, two games, built by **StarterDev**. Sudoku wears the family's calm
+teal; Killer Sudoku is the caged cousin.
 
-## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- **Guaranteed unique solutions** — puzzles are dug hole by hole, and a removal
+  is kept only while a solver proves exactly one solution remains
+  (solution counting, capped at 2).
+- **Four difficulties** — Easy (40 givens), Medium (32), Hard (28), and
+  Expert (24), all procedurally generated.
+- **Shareable seed links** — every game has a seed. The same
+  `?seed=…&difficulty=…` link always rebuilds the exact same puzzle, so you can
+  challenge a friend on the identical grid. Use **Copy seed link** in game.
+- **Full gameplay** — three mistakes ends the game (restart the same seed or
+  start fresh), undo/redo, hints, erase, a timer with pause, and a calm
+  CSS-only win celebration.
+- **Smart notes** — pencil marks with auto-remove: placing a digit clears it
+  from the notes of every cell in its row, column, and box.
+- **Local stats** — games played/won and best time per difficulty, stored only
+  in your browser's `localStorage`. No account, ever.
+- **Light and dark themes** — follows your system at first, remembers your
+  toggle.
+- **Phone-first** — a single column with large tap targets; equally at home on
+  desktop.
+- **Keyboard play and ARIA grid semantics** — see the shortcuts below.
+- **PWA / offline** — installable, with a hand-written service worker caching
+  the app shell after your first visit.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## How to play
+
+Fill every row, column, and 3×3 box with the digits 1–9, each exactly once.
+Tap a cell, then tap a digit (or type it). Wrong digits count as mistakes —
+three and the game is over. Turn on **Notes** to pencil in candidates, use
+**Hint** when you're stuck, and pause the timer any time (the board hides
+while paused).
+
+### Keyboard shortcuts
+
+| Key | Action |
+| --- | --- |
+| Arrow keys | Move around the board |
+| `1`–`9` | Enter a digit (or toggle a note in notes mode) |
+| `N` | Toggle notes mode |
+| `Backspace` / `Delete` | Erase the selected cell |
+| `H` | Use a hint |
+| `P` | Pause / resume |
+| `Ctrl/⌘+Z` | Undo |
+| `Ctrl/⌘+Shift+Z` or `Ctrl+Y` | Redo |
+
+## Seed links
+
+Every puzzle is derived deterministically from its seed and difficulty:
+
+```
+https://your-deployment.example/?seed=welcome&difficulty=easy
+```
+
+Open that link anywhere and you get the identical grid. **New game** rolls a
+fresh random seed; **Restart** replays the current one; **Copy seed link**
+puts the shareable URL on your clipboard.
+
+## Local development
+
+Requires Node.js 20+ (developed on Node 24).
+
+```bash
+npm install     # install dependencies
+npm run dev     # start the dev server
+npm test        # run the Vitest suite (generator, solver, notes)
+npm run typecheck
+npm run lint
+npm run build   # typecheck + production build into dist/
+npm run preview # preview the production build
+```
+
+The game logic lives in `src/lib/` (`generator.ts`, `solver.ts`, `rng.ts`,
+`notes.ts`, `stats.ts`, `types.ts`) with tests alongside it in
+`src/lib/*.test.ts`. The UI is React 19 + TypeScript + Tailwind CSS 4, with no
+runtime dependencies beyond React itself.
+
+## The family
+
+- **Sudoku** (this repo) — the classic grid.
+- [**Killer Sudoku**](https://github.com/femisowems/killer-sudoku-project) —
+  no givens, just dashed cages whose digits must sum to the clue in the corner.
+
+Built by **StarterDev**.
+
+## Licence
+
+[MIT](LICENSE) © 2026 Femi Sowemimo. See also
+[ACCESSIBILITY.md](ACCESSIBILITY.md), [CONTRIBUTING.md](CONTRIBUTING.md),
+[SECURITY.md](SECURITY.md), [SUPPORT.md](SUPPORT.md), and the
+[Code of Conduct](CODE_OF_CONDUCT.md).
