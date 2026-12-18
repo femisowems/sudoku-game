@@ -6,7 +6,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-0f766e)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-0f766e)
 
-**▶ Play live: [sudoku-game-pink-nine.vercel.app](https://sudoku-game-pink-nine.vercel.app)**
+**▶ Play live: [sudoku.starterdev.com](https://sudoku.starterdev.com)**
 
 **Sudoku** is a calm, classic Sudoku game for the browser: fresh puzzles in four
 difficulties, every one generated on the spot with a **guaranteed unique
