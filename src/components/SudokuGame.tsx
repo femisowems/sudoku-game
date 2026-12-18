@@ -59,6 +59,7 @@ export default function SudokuGame() {
   const [future, setFuture] = useState<Snapshot[]>([])
   const [stats, setStats] = useState<Stats>(loadStats)
   const [copied, setCopied] = useState(false)
+  const [helpOpen, setHelpOpen] = useState(false)
   const countedRef = useRef(false)
   const finishedRef = useRef(false)
 
@@ -580,11 +581,50 @@ export default function SudokuGame() {
         </div>
       </section>
 
-      <details className="mt-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-teal-900/10 dark:bg-teal-900/50 dark:ring-teal-100/10">
-        <summary className="min-h-11 cursor-pointer list-none text-base font-bold text-teal-950 marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:text-teal-50 [&::-webkit-details-marker]:hidden">
-          How to play &amp; keyboard shortcuts
-        </summary>
-        <div className="mt-3 space-y-5 text-sm leading-relaxed text-teal-900/90 dark:text-teal-100/90">
+      <div className="mt-4 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-teal-900/10 dark:bg-teal-900/50 dark:ring-teal-100/10">
+        <h2>
+          <button
+            type="button"
+            id="how-to-play-toggle"
+            aria-expanded={helpOpen}
+            aria-controls="how-to-play-panel"
+            onClick={() => setHelpOpen((open) => !open)}
+            className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-600 dark:hover:bg-teal-100/10"
+          >
+            <span>
+              <span className="block text-base font-bold text-teal-950 dark:text-teal-50">
+                How to play &amp; keyboard shortcuts
+              </span>
+              <span className="mt-0.5 block text-xs font-medium text-teal-800/60 dark:text-teal-200/60">
+                {helpOpen ? 'Tap to collapse' : 'Tap to expand'}
+              </span>
+            </span>
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-800 ring-1 ring-teal-900/10 dark:bg-teal-100/10 dark:text-teal-100 dark:ring-teal-100/10"
+            >
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={`h-5 w-5 transition-transform duration-300 motion-reduce:transition-none ${helpOpen ? 'rotate-180' : ''}`}
+              >
+                <path d="m5 7.5 5 5 5-5" />
+              </svg>
+            </span>
+          </button>
+        </h2>
+        <div
+          id="how-to-play-panel"
+          role="region"
+          aria-labelledby="how-to-play-toggle"
+          className={`grid transition-all duration-300 motion-reduce:transition-none ${helpOpen ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0'}`}
+        >
+          <div className="overflow-hidden">
+            <div className="space-y-5 px-4 pb-4 pt-1 text-sm leading-relaxed text-teal-900/90 dark:text-teal-100/90">
           <section aria-labelledby="how-goal">
             <h3 id="how-goal" className="font-bold text-teal-950 dark:text-teal-50">
               The goal
@@ -742,8 +782,10 @@ export default function SudokuGame() {
               visit.
             </p>
           </section>
+            </div>
+          </div>
         </div>
-      </details>
+      </div>
     </section>
   )
 }
