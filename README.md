@@ -16,7 +16,7 @@ works offline.
 
 **One family, two games.** Sudoku is the classic half of a companion pair by
 **StarterDev**; its sibling,
-[**Killer Sudoku**](https://github.com/femisowems/killer-sudoku-project), trades
+[**Killer Sudoku**](https://ksudoku.ssowemimo.com), trades
 givens for dashed cages and target sums. Same calm design language, same care
 for a fair puzzle — Sudoku wears the teal, Killer keeps the cages.
 
@@ -101,8 +101,9 @@ runtime dependencies beyond React itself.
 ## The family
 
 - **Sudoku** (this repo) — the classic grid.
-- [**Killer Sudoku**](https://github.com/femisowems/killer-sudoku-project) —
+- [**Killer Sudoku**](https://ksudoku.ssowemimo.com) — play the companion:
   no givens, just dashed cages whose digits must sum to the clue in the corner.
+  ([GitHub repo](https://github.com/femisowems/killer-sudoku-project))
 
 Built by **StarterDev**.
 

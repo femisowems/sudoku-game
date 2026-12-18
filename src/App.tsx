@@ -92,7 +92,7 @@ export default function App() {
               </p>
             </div>
             <a
-              href="https://github.com/femisowems/killer-sudoku-project"
+              href="https://ksudoku.ssowemimo.com"
               target="_blank"
               rel="noreferrer"
               className="block rounded-xl bg-teal-700/5 p-4 ring-1 ring-teal-900/10 transition hover:bg-teal-700/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:bg-teal-100/5 dark:ring-teal-100/15 dark:hover:bg-teal-100/10 dark:focus-visible:ring-teal-300"
@@ -129,7 +129,7 @@ export default function App() {
               target="_blank"
               rel="noreferrer"
             >
-              Killer Sudoku
+              Killer Sudoku on GitHub
             </a>
           </p>
         </footer>

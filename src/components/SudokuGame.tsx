@@ -584,33 +584,164 @@ export default function SudokuGame() {
         <summary className="min-h-11 cursor-pointer list-none text-base font-bold text-teal-950 marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:text-teal-50 [&::-webkit-details-marker]:hidden">
           How to play &amp; keyboard shortcuts
         </summary>
-        <div className="mt-2 space-y-2 text-sm leading-relaxed text-teal-900/90 dark:text-teal-100/90">
-          <p>
-            Fill every row, column, and 3×3 box with the digits 1–9, each exactly once. Every
-            puzzle here has exactly one solution. Three mistakes ends the game; notes, undo, and
-            hints are there when you want them.
-          </p>
-          <ul className="list-disc space-y-1 pl-5">
-            <li>Arrow keys move around the board; 1–9 enters a digit.</li>
-            <li>
-              <kbd className="font-mono font-semibold">N</kbd> toggles notes,{' '}
-              <kbd className="font-mono font-semibold">Backspace</kbd> erases,{' '}
-              <kbd className="font-mono font-semibold">H</kbd> hints,{' '}
-              <kbd className="font-mono font-semibold">P</kbd> pauses.
-            </li>
-            <li>
-              <kbd className="font-mono font-semibold">Ctrl/⌘+Z</kbd> undoes,{' '}
-              <kbd className="font-mono font-semibold">Ctrl/⌘+Shift+Z</kbd> redoes.
-            </li>
-            <li>
-              Placing a digit automatically clears it from the notes of every cell in its row,
-              column, and box.
-            </li>
-            <li>
-              Share a puzzle with <strong>Copy seed link</strong> — the same seed and difficulty
-              always rebuild the same grid.
-            </li>
-          </ul>
+        <div className="mt-3 space-y-5 text-sm leading-relaxed text-teal-900/90 dark:text-teal-100/90">
+          <section aria-labelledby="how-goal">
+            <h3 id="how-goal" className="font-bold text-teal-950 dark:text-teal-50">
+              The goal
+            </h3>
+            <p className="mt-1">
+              Fill every row, column, and 3×3 box with the digits 1–9, each exactly once. The
+              bold digits already on the board are the givens — they never change. Every puzzle
+              is generated fresh and checked to have <strong>exactly one solution</strong>, so
+              you never have to guess between two valid answers: there is always a logical next
+              step.
+            </p>
+          </section>
+
+          <section aria-labelledby="how-difficulty">
+            <h3 id="how-difficulty" className="font-bold text-teal-950 dark:text-teal-50">
+              Choosing a difficulty
+            </h3>
+            <p className="mt-1">
+              Tap <strong>Easy</strong>, <strong>Medium</strong>, <strong>Hard</strong>, or{' '}
+              <strong>Expert</strong> at the top to start a fresh puzzle at that level. Fewer
+              givens means a harder solve — roughly 40 givens on Easy, 32 on Medium, 28 on
+              Hard, and 24 on Expert. Switching difficulty starts a new game, so finish (or
+              abandon) the current one first.
+            </p>
+          </section>
+
+          <section aria-labelledby="how-moves">
+            <h3 id="how-moves" className="font-bold text-teal-950 dark:text-teal-50">
+              Making moves
+            </h3>
+            <ul className="mt-1 list-disc space-y-1 pl-5">
+              <li>
+                Tap or click a cell to select it — its row, column, and box light up, along with
+                any matching digits elsewhere on the board.
+              </li>
+              <li>
+                Tap a digit on the number pad (or type it) to place it. The small number under
+                each pad digit shows how many of that digit are still left to place; a tick
+                means it is complete.
+              </li>
+              <li>
+                <strong>Erase</strong> clears your digit or notes from the selected cell. Givens
+                cannot be erased or overwritten.
+              </li>
+              <li>
+                Made a mess? <strong>Undo</strong> steps back through your moves and{' '}
+                <strong>Redo</strong> replays them. <strong>Restart</strong> clears the board
+                back to the givens of the same puzzle; <strong>New game</strong> deals a fresh
+                one.
+              </li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="how-notes">
+            <h3 id="how-notes" className="font-bold text-teal-950 dark:text-teal-50">
+              Notes (pencil marks)
+            </h3>
+            <p className="mt-1">
+              Turn on <strong>Notes</strong>, then tap digits to pencil small candidates into
+              the selected cell; tap a candidate again to remove it. Notes are smart: when you
+              place a digit for real, that digit is automatically cleared from the notes of
+              every cell in its row, column, and box — no manual tidying. Turn Notes off to go
+              back to placing answers.
+            </p>
+          </section>
+
+          <section aria-labelledby="how-mistakes">
+            <h3 id="how-mistakes" className="font-bold text-teal-950 dark:text-teal-50">
+              Mistakes, hints, and the timer
+            </h3>
+            <ul className="mt-1 list-disc space-y-1 pl-5">
+              <li>
+                A wrong digit shows in red and counts as a mistake. <strong>Three mistakes
+                ends the game</strong> — you can restart the same puzzle or start a new one.
+                (Undo can take back the move that cost you, even after game over.)
+              </li>
+              <li>
+                <strong>Hint</strong> fills in the correct digit for the selected cell, or the
+                first wrong or empty cell if the selected one is already right. Hints are
+                counted, but there is no limit.
+              </li>
+              <li>
+                The timer runs while you play. <strong>Pause</strong> stops the clock and hides
+                the board, so there is no peeking while the timer is stopped; resume when you
+                are ready.
+              </li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="how-seeds">
+            <h3 id="how-seeds" className="font-bold text-teal-950 dark:text-teal-50">
+              Seed links — share the exact puzzle
+            </h3>
+            <p className="mt-1">
+              Every puzzle has a seed, shown under the board, and the address bar always carries
+              it. <strong>Copy seed link</strong> puts a shareable link on your clipboard: the
+              same seed at the same difficulty always rebuilds the identical grid, so you can
+              challenge a friend on the exact puzzle you just played — or bookmark a tough one
+              to retry later.
+            </p>
+          </section>
+
+          <section aria-labelledby="how-stats">
+            <h3 id="how-stats" className="font-bold text-teal-950 dark:text-teal-50">
+              Your stats, kept private
+            </h3>
+            <p className="mt-1">
+              Games played, games won, and your best time are tracked separately for each
+              difficulty in the <strong>Your stats</strong> card above. There is no account and
+              nothing is sent anywhere — stats live only in this browser&apos;s local storage,
+              so they stay on this device.
+            </p>
+          </section>
+
+          <section aria-labelledby="how-keys">
+            <h3 id="how-keys" className="font-bold text-teal-950 dark:text-teal-50">
+              Keyboard shortcuts
+            </h3>
+            <ul className="mt-1 list-disc space-y-1 pl-5">
+              <li>
+                <kbd className="font-mono font-semibold">↑ ↓ ← →</kbd> move around the board;{' '}
+                <kbd className="font-mono font-semibold">1</kbd>–
+                <kbd className="font-mono font-semibold">9</kbd> places a digit (or toggles a
+                note while Notes is on).
+              </li>
+              <li>
+                <kbd className="font-mono font-semibold">N</kbd> toggles notes mode.
+              </li>
+              <li>
+                <kbd className="font-mono font-semibold">Backspace</kbd> or{' '}
+                <kbd className="font-mono font-semibold">Delete</kbd> erases the selected cell.
+              </li>
+              <li>
+                <kbd className="font-mono font-semibold">H</kbd> uses a hint;{' '}
+                <kbd className="font-mono font-semibold">P</kbd> pauses or resumes.
+              </li>
+              <li>
+                <kbd className="font-mono font-semibold">Ctrl/⌘+Z</kbd> undoes;{' '}
+                <kbd className="font-mono font-semibold">Ctrl/⌘+Shift+Z</kbd> or{' '}
+                <kbd className="font-mono font-semibold">Ctrl+Y</kbd> redoes.
+              </li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="how-access">
+            <h3 id="how-access" className="font-bold text-teal-950 dark:text-teal-50">
+              Touch, mouse, and accessibility
+            </h3>
+            <p className="mt-1">
+              Everything works by touch or mouse with large tap targets, and the whole game is
+              playable by keyboard alone. The board uses proper grid semantics for assistive
+              technology — each cell announces its row, column, and contents, including notes
+              and incorrect digits — and light and dark themes are available from the toggle at
+              the top. The game also installs as an app and works offline after your first
+              visit.
+            </p>
+          </section>
         </div>
       </details>
     </section>
